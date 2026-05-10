@@ -1,0 +1,79 @@
+{
+  "folders": [
+    { "name": "Quiz App Root", "path": "." },
+    { "name": "Backend (Spring Boot)", "path": "./backend" },
+    { "name": "Frontend (React)", "path": "./frontend" }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "[javascript]": { "editor.tabSize": 2 },
+    "[json]": { "editor.tabSize": 2 }
+  },
+  "extensions": {
+    "recommendations": [
+      "vscjava.vscode-java-pack",
+      "vmware.vscode-spring-boot",
+      "vscjava.vscode-spring-initializr",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "ms-vscode.vscode-typescript-next",
+      "mtxr.sqltools",
+      "mtxr.sqltools-driver-mysql"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "java",
+        "name": "Run Spring Boot Backend",
+        "request": "launch",
+        "mainClass": "com.quizapp.QuizApplication",
+        "projectName": "quiz-backend",
+        "args": ""
+      },
+      {
+        "type": "node",
+        "name": "Run React Frontend",
+        "request": "launch",
+        "cwd": "${workspaceFolder}/frontend",
+        "runtimeExecutable": "npm",
+        "runtimeArgs": ["start"],
+        "console": "integratedTerminal",
+        "internalConsoleOptions": "neverOpen"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start Backend",
+        "type": "shell",
+        "command": "cd backend && mvn spring-boot:run",
+        "group": "build",
+        "presentation": { "panel": "new", "reveal": "always" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Start Frontend",
+        "type": "shell",
+        "command": "cd frontend && npm install && npm start",
+        "group": "build",
+        "presentation": { "panel": "new", "reveal": "always" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Build Backend JAR",
+        "type": "shell",
+        "command": "cd backend && mvn clean package -DskipTests",
+        "group": "build",
+        "presentation": { "panel": "shared", "reveal": "always" },
+        "problemMatcher": ["$java"]
+      }
+    ]
+  }
+}
